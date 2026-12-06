@@ -1,0 +1,11 @@
+resources:
+  jobs:
+    setup_data:
+      name: setup_data
+      tasks:
+        - task_key: generate_data
+          notebook_task:
+            notebook_path: ../src/notebooks/generate_data.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}

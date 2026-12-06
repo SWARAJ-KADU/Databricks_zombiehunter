@@ -1,0 +1,45 @@
+bundle:
+  name: team42_ldp_lakebase_aigw_genie_apps
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalog where the DAB creates its tables
+  schema:
+    description: Schema for all tables
+    default: hackathon
+  warehouse_id:
+    description: SQL warehouse for Genie and the app
+  llm_model:
+    description: Model behind the gateway service
+    default: models/system.ai.databricks-gpt-5
+  idle_days:
+    description: Days without a live read before an asset counts as idle
+    default: 90
+  source_mode:
+    description: "system = read real system tables, synthetic = generate demo data"
+    default: system
+  scope_catalogs:
+    description: Comma-separated catalogs to analyse (empty = all except system ones)
+    default: ""
+  exclude_schemas:
+    description: Comma-separated catalog.schema prefixes to ignore
+    default: ""
+  discount_factor:
+    description: Multiplier on list prices (1.0 = list price)
+    default: "1.0"
+  storage_price:
+    description: Storage price per GB per month in USD
+    default: "0.023"
+  protected_tag:
+    description: Unity Catalog tag name that marks protected assets
+    default: protected
+  max_size_scans:
+    description: Maximum tables to size with DESCRIBE DETAIL
+    default: "300"
+
+targets:
+  dev:
+    default: true
